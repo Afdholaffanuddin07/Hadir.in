@@ -1,0 +1,5 @@
+# Dependency (Sangat berat, jangan di-upload)
+node_modules/
+
+# Environment Variables (Berisi password/secret rahasia)
+.env
