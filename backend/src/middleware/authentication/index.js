@@ -19,13 +19,10 @@ exports.auth = async (req, res, next) => {
     try {
         const decoded = JwtService.verifyToken(token, process.env.JWT_SECRET);
         console.log(decoded);
-        // const parsePayload = JSON.parse(decoded);
         
         req.user = decoded;
-       // console.log(req.body.file);
         if(decoded.valid === false){
-            //console.error('Token verification error:', error);
-            return ResponseHandler.error(res, 'Invalid token', 401);
+            return ResponseHandler.error(res, 'Invalid token', error, 401);
         }
         next();
     } catch (error) {

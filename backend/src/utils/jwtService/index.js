@@ -3,7 +3,9 @@ const { JWT_SECRET, JWT_EXPIRES_IN } = require("../../config/env");
 
 class JwtService {
     static generateToken = (payload) => {
+        console.log("ini isi generateToken ", payload, JWT_SECRET, JWT_EXPIRES_IN);
         return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+        
     }
 
     static verifyToken = (token) => {

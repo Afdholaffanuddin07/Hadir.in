@@ -1,4 +1,5 @@
-
+const { CryptoService } = require("../crypting");
+const { MODE } = require("../../config/env");
 
 class ResponseHandler {
     static success(res, message, data, statusCode = 200){
@@ -12,7 +13,16 @@ class ResponseHandler {
 
         console.log(`[INFO]: endpoint hitted | message: ${message} | data:${data}`);
         
-        return res.status(statusCode).json(bodyResponse);
+        if(MODE === "development"){
+             return res.status(statusCode).json(bodyResponse);
+        }else{
+            const parsBody = JSON.stringify(bodyResponse);
+            const encryptBody = CryptoService.encrypt(parsBody);
+            console.log("ini isi body",encryptBody);
+            return res.status(statusCode).json({
+                msg: encryptBody
+            });
+        }
     }
 
     static error(res, message, error, statusCode = 500){
@@ -28,8 +38,15 @@ class ResponseHandler {
         `[INFO]: endpoint hitted | message: ${message} | error:${error}`
         );
 
-        return res.status(statusCode).json(bodyResponse);
-
+         if(MODE === "development"){
+             return res.status(statusCode).json(bodyResponse);
+        }else{
+            const parsBody = JSON.stringify(bodyResponse);
+            const encryptBody = CryptoService.encrypt(parsBody);
+            return res.status(statusCode).json({
+                msg: encryptBody
+            });
+        }
     }
 }
 

@@ -28,4 +28,4 @@ class CryptoService{
     }
 }
 
-module.exports = { CryptoService };
+module.exports =  CryptoService ;
